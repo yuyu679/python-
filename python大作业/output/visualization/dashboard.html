@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>美以伊战争全球评论分析可视化报告</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      background: #eef3f8;
+      color: #1f2937;
+    }
+    header {
+      padding: 34px 46px 24px;
+      background: linear-gradient(135deg, #17324d, #28627a);
+      color: white;
+    }
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: 0;
+    }
+    header p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.8;
+      opacity: 0.92;
+    }
+    main {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 26px;
+    }
+    .methodology {
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(31, 41, 55, 0.08);
+      margin-bottom: 24px;
+      padding: 24px;
+    }
+    .methodology h2 {
+      margin: 0 0 18px;
+      color: #17324d;
+      font-size: 22px;
+    }
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .method-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .method-card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: #0f766e;
+    }
+    .method-card p {
+      margin: 0;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+    .section {
+      display: grid;
+      grid-template-columns: minmax(660px, 1fr) 360px;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+    .chart-panel, .analysis-panel {
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(31, 41, 55, 0.08);
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      min-height: 560px;
+      border: 0;
+      display: block;
+      background: white;
+    }
+    .analysis-panel {
+      padding: 22px 22px 18px;
+    }
+    .analysis-panel h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: #17324d;
+    }
+    .analysis-panel ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .analysis-panel li {
+      margin-bottom: 12px;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    footer {
+      padding: 20px 46px 34px;
+      color: #64748b;
+      text-align: center;
+      font-size: 13px;
+    }
+    @media (max-width: 1050px) {
+      .section {
+        grid-template-columns: 1fr;
+      }
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+      iframe {
+        min-height: 520px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>美以伊战争全球评论分析与可视化</h1>
+    <p>基于 Python 爬虫、数据清洗、情感分析、关键词提取和 pyecharts 可视化生成。当前有效样本 3154 条，覆盖 3 个平台。</p>
+  </header>
+  <main>
+    <section class="methodology">
+  <h2>技术路线与判定规则</h2>
+  <div class="method-grid"><div class="method-card">
+  <h3>数据清洗</h3>
+  <p>先删除空评论、重复评论和过短/过长文本；再清除分享组件、链接、HTML 标签、@ 用户等无效内容。网易中混入的社会、娱乐、教育类跑题新闻会被主题相关性过滤剔除。</p>
+</div>
+<div class="method-card">
+  <h3>主题相关性过滤</h3>
+  <p>中文文本必须命中伊朗、以色列、美以、美伊、中东、特朗普、内塔尼亚胡、德黑兰、真主党、核设施等强相关词；只有战争、冲突这类泛词不足以保留。YouTube 与 Hacker News 会结合评论内容、视频标题、故事标题和搜索关键词共同判断。</p>
+</div>
+<div class="method-card">
+  <h3>情感判定规则</h3>
+  <p>中文优先使用 SnowNLP 计算 0 到 1 的情感得分；英文优先使用 TextBlob 极性得分并归一化到 0 到 1。得分 ≥ 0.6 判为正面，≤ 0.4 判为负面，中间区间判为中性。模型不可用时使用正负词典兜底。</p>
+</div>
+<div class="method-card">
+  <h3>情感标签含义</h3>
+  <p>正面表示评论文本中出现认可、希望、乐观、支持和平或对局势改善的表达；负面表示担忧、批评、愤怒、伤亡、危机和反战等消极表达；中性表示主要是事实陈述、转述新闻、分析局势或态度不明显。这里的正负面是情绪倾向，不等同于支持战争或支持某一方。</p>
+</div>
+<div class="method-card">
+  <h3>分词与关键词</h3>
+  <p>中文使用 Jieba 分词，英文使用英文词形提取；再去除停用词和页面噪声词。关键词提取优先使用 TF-IDF，若依赖不可用则退回到词频统计。</p>
+</div>
+<div class="method-card">
+  <h3>主题分类</h3>
+  <p>根据关键词规则把评论归入和平外交、战争冲突、政治立场、经济能源、人道主义、其他六类。每条评论会计算各类命中词数量，命中最高的类别作为最终主题。</p>
+</div>
+<div class="method-card">
+  <h3>国内外平衡</h3>
+  <p>清洗后保留全部中文有效样本，再从外文样本中按固定随机种子抽取同等数量，形成中文 1577 条、外文 1577 条的平衡分析集。原始 raw 数据仍完整保存在 data/raw 中。</p>
+</div></div>
+</section>
+    <section class="section">
+  <div class="chart-panel"><iframe src="data_overview.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>数据总体情况</h2>
+    <ul><li>清洗后保留有效评论 3154 条，超过方向 2 要求的 3000 条。</li><li>样本来自 3 个平台，平台分布为：netease: 1577 条；youtube: 1315 条；hackernews: 262 条。</li><li>中文样本 1577 条，占 50.0%；外文样本 1577 条，占 50.0%。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="platform_distribution.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>平台来源分析</h2>
+    <ul><li>平台占比可以反映样本来源结构，避免只依赖单一平台得出结论。</li><li>YouTube 提供大量国外评论，网易补充中文舆论，Hacker News 作为额外英文讨论平台。</li><li>若报告篇幅有限，建议重点展示该图说明数据来源的多平台特征。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="language_distribution.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>国内外样本比例</h2>
+    <ul><li>当前中文样本占 50.0%，外文样本占 50.0%。</li><li>该图用于说明本项目兼顾国内外网友观点，而不是只分析单一语言群体。</li><li>中文数据主要来自网易，外文数据主要来自 YouTube 与 Hacker News。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="language_sentiment_compare.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>中英文情感结构对比</h2>
+    <ul><li>中文样本 1577 条，主导情感为正面，对应 1164 条。</li><li>英文样本 1577 条，主导情感为中性，对应 1126 条。</li><li>正面表示偏乐观、认可、希望和平或认为局势有改善；负面表示担忧、批评、愤怒、反战或强调伤亡危机；中性表示事实陈述或态度不明显。</li><li>该图使用相同样本量进行比较，因此更适合说明中英文舆论情绪结构差异。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="sentiment_score_by_language.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>中英文情感分数分布</h2>
+    <ul><li>中文平均情感分为 0.752，英文平均情感分为 0.473，差值约 0.279。</li><li>折线峰值所在区间可以显示评论更集中在中性、偏正面还是偏负面。</li><li>这张图比单纯三分类更细，可以解释情感得分不是凭空判断，而是先算连续分数再分档。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="language_topic_heatmap.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>中英文主题关注差异</h2>
+    <ul><li>中文讨论中占比最高的主题为战争冲突，英文讨论中占比最高的主题为其他。</li><li>热力图按语言内部占比归一化，颜色越深表示该语言群体越集中讨论该主题。</li><li>该图适合在答辩中说明：不仅统计了情绪，还比较了不同语言群体关注的问题。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="chinese_keywords.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>中文关键词分析</h2>
+    <ul><li>中文高权重词包括：伊朗、以色列、美国、战争、美军、中东、袭击、美伊。</li><li>中文关键词主要反映国内新闻语境下对伊朗、以色列、美国、中东局势等对象的关注。</li><li>该图可以单独支撑“中国网友观点分析”部分，满足方向一基础要求。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="english_keywords.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>英文关键词分析</h2>
+    <ul><li>英文高权重词包括：israel、iran、war、trump、not、have、has、all。</li><li>英文关键词主要来自 YouTube 和 Hacker News，能体现国外平台对战争主体、政治人物和局势判断的讨论。</li><li>与中文关键词对照后，可以体现方向二的全球视角。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="sentiment_distribution.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>整体情感倾向</h2>
+    <ul><li>中性 1203 条，负面 693 条，正面 1258 条。</li><li>整体情感以中性为主，占 38.14%。</li><li>注意：这里的正面/负面是评论文本情绪方向，不等同于支持战争、支持美国、支持以色列或支持伊朗。</li><li>这说明多数评论更偏讨论局势、政策和事实判断，而非单纯表达强烈情绪。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="sentiment_by_platform.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>不同平台情感差异</h2>
+    <ul><li>该图展示各平台正面、中性、负面评论数量差异。</li><li>正面、负面、中性是根据情感分数阈值划分：≥0.6 为正面，≤0.4 为负面，其余为中性。</li><li>平台差异可以用于说明不同社区的讨论风格和关注点不同。</li><li>报告中可结合平台特征解释：视频评论更情绪化，新闻/技术社区更偏观点讨论。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="platform_avg_sentiment.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>平台平均情感分</h2>
+    <ul><li>该图直接比较各平台平均情感得分，分值越高表示整体表达越偏正面。</li><li>与平台情感堆叠图配合使用，可以同时看到数量结构和平均分水平。</li><li>如果某个平台平均分异常高或低，可以结合评论来源和平台用户群体进行解释。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="topic_by_platform.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>平台主题结构</h2>
+    <ul><li>总体最多的主题类别是“战争冲突”。</li><li>政治立场、战争冲突、和平外交等主题可反映网友讨论重点。</li><li>该图适合放在报告的“评论分类归纳”部分。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="top_keywords.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>高频关键词分析</h2>
+    <ul><li>主要关键词包括：伊朗、以色列、美国、israel、iran、战争、美军、war。</li><li>关键词集中在 Israel、Iran、伊朗、war、trump 等，说明过滤后的数据与美以伊战争主题一致。</li><li>该图可以证明数据清洗后跑题内容明显减少。</li></ul>
+  </aside>
+</section>
+<section class="section">
+  <div class="chart-panel"><iframe src="wordcloud.html"></iframe></div>
+  <aside class="analysis-panel">
+    <h2>词云直观展示</h2>
+    <ul><li>词云用于快速呈现讨论中的核心词汇。</li><li>字号越大代表关键词权重越高。</li><li>报告中可作为关键词分析的辅助图，与 Top 20 柱状图搭配使用。</li></ul>
+  </aside>
+</section>
+  </main>
+  <footer>数据文件：data/processed/final_analysis_data.csv；图表文件：output/visualization/</footer>
+</body>
+</html>

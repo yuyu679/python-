@@ -1,0 +1,450 @@
+{
+  "timestamp": "2026-06-08 13:38:41",
+  "quality_report": {
+    "effective_comments": 3154,
+    "required_effective_comments": 3000,
+    "meets_comment_count": true,
+    "platform_count": 3,
+    "meets_platform_count": true,
+    "foreign_non_chinese_platform_count": 2,
+    "meets_foreign_platform": true,
+    "platform_counts": {
+      "netease": 1577,
+      "youtube": 1315,
+      "hackernews": 262
+    }
+  },
+  "sentiment_summary": {
+    "total": 3154,
+    "positive_count": 1258,
+    "positive_percent": 39.89,
+    "negative_count": 693,
+    "negative_percent": 21.97,
+    "neutral_count": 1203,
+    "neutral_percent": 38.14,
+    "by_platform": {
+      "youtube": {
+        "total": 1315,
+        "positive": 90,
+        "negative": 156,
+        "neutral": 1069
+      },
+      "netease": {
+        "total": 1577,
+        "positive": 1164,
+        "negative": 336,
+        "neutral": 77
+      },
+      "hackernews": {
+        "total": 262,
+        "positive": 4,
+        "negative": 201,
+        "neutral": 57
+      }
+    }
+  },
+  "keywords_summary": {
+    "overall_top20": [
+      [
+        "伊朗",
+        2394
+      ],
+      [
+        "以色列",
+        1252
+      ],
+      [
+        "美国",
+        998
+      ],
+      [
+        "israel",
+        720
+      ],
+      [
+        "iran",
+        707
+      ],
+      [
+        "战争",
+        687
+      ],
+      [
+        "美军",
+        631
+      ],
+      [
+        "war",
+        491
+      ],
+      [
+        "中东",
+        421
+      ],
+      [
+        "trump",
+        409
+      ],
+      [
+        "袭击",
+        395
+      ],
+      [
+        "美伊",
+        381
+      ],
+      [
+        "not",
+        365
+      ],
+      [
+        "特朗普",
+        357
+      ],
+      [
+        "导弹",
+        354
+      ],
+      [
+        "反击",
+        349
+      ],
+      [
+        "打击",
+        298
+      ],
+      [
+        "轰炸",
+        290
+      ],
+      [
+        "黎巴嫩",
+        288
+      ],
+      [
+        "have",
+        277
+      ]
+    ],
+    "by_platform": {
+      "youtube": [
+        [
+          "israel",
+          356
+        ],
+        [
+          "trump",
+          347
+        ],
+        [
+          "iran",
+          283
+        ],
+        [
+          "not",
+          158
+        ],
+        [
+          "all",
+          156
+        ],
+        [
+          "war",
+          146
+        ],
+        [
+          "what",
+          134
+        ],
+        [
+          "will",
+          134
+        ],
+        [
+          "has",
+          129
+        ],
+        [
+          "have",
+          126
+        ],
+        [
+          "people",
+          109
+        ],
+        [
+          "netanyahu",
+          107
+        ],
+        [
+          "just",
+          94
+        ],
+        [
+          "there",
+          94
+        ],
+        [
+          "world",
+          91
+        ]
+      ],
+      "netease": [
+        [
+          "伊朗",
+          2394
+        ],
+        [
+          "以色列",
+          1252
+        ],
+        [
+          "美国",
+          998
+        ],
+        [
+          "战争",
+          687
+        ],
+        [
+          "美军",
+          631
+        ],
+        [
+          "中东",
+          421
+        ],
+        [
+          "袭击",
+          395
+        ],
+        [
+          "美伊",
+          381
+        ],
+        [
+          "特朗普",
+          357
+        ],
+        [
+          "导弹",
+          354
+        ],
+        [
+          "反击",
+          349
+        ],
+        [
+          "打击",
+          298
+        ],
+        [
+          "轰炸",
+          290
+        ],
+        [
+          "黎巴嫩",
+          288
+        ],
+        [
+          "冲突",
+          241
+        ]
+      ],
+      "hackernews": [
+        [
+          "iran",
+          424
+        ],
+        [
+          "israel",
+          364
+        ],
+        [
+          "war",
+          345
+        ],
+        [
+          "not",
+          207
+        ],
+        [
+          "have",
+          151
+        ],
+        [
+          "has",
+          107
+        ],
+        [
+          "there",
+          99
+        ],
+        [
+          "would",
+          94
+        ],
+        [
+          "what",
+          84
+        ],
+        [
+          "just",
+          78
+        ],
+        [
+          "can",
+          75
+        ],
+        [
+          "all",
+          74
+        ],
+        [
+          "been",
+          68
+        ],
+        [
+          "like",
+          67
+        ],
+        [
+          "people",
+          65
+        ]
+      ]
+    },
+    "by_language": {
+      "en": [
+        [
+          "israel",
+          720
+        ],
+        [
+          "iran",
+          707
+        ],
+        [
+          "war",
+          491
+        ],
+        [
+          "trump",
+          409
+        ],
+        [
+          "not",
+          365
+        ],
+        [
+          "have",
+          277
+        ],
+        [
+          "has",
+          236
+        ],
+        [
+          "all",
+          230
+        ],
+        [
+          "what",
+          218
+        ],
+        [
+          "there",
+          193
+        ],
+        [
+          "will",
+          190
+        ],
+        [
+          "people",
+          174
+        ],
+        [
+          "just",
+          172
+        ],
+        [
+          "can",
+          164
+        ],
+        [
+          "like",
+          154
+        ]
+      ],
+      "zh": [
+        [
+          "伊朗",
+          2394
+        ],
+        [
+          "以色列",
+          1252
+        ],
+        [
+          "美国",
+          998
+        ],
+        [
+          "战争",
+          687
+        ],
+        [
+          "美军",
+          631
+        ],
+        [
+          "中东",
+          421
+        ],
+        [
+          "袭击",
+          395
+        ],
+        [
+          "美伊",
+          381
+        ],
+        [
+          "特朗普",
+          357
+        ],
+        [
+          "导弹",
+          354
+        ],
+        [
+          "反击",
+          349
+        ],
+        [
+          "打击",
+          298
+        ],
+        [
+          "轰炸",
+          290
+        ],
+        [
+          "黎巴嫩",
+          288
+        ],
+        [
+          "冲突",
+          241
+        ]
+      ]
+    }
+  },
+  "conclusions": [
+    "Overall public sentiment is mainly positive, accounting for 39.89% of effective comments.",
+    "The largest data source is netease, with 1577 effective comments.",
+    "High-frequency discussion terms include: 伊朗, 以色列, 美国, israel, iran.",
+    "The most common topic category is war, indicating the main discussion focus."
+  ]
+}
